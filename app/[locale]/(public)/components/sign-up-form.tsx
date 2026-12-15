@@ -106,70 +106,74 @@ export function SignUpForm({ className }: Props) {
 
                 <TabsContent value="user">
                   <FieldGroup className="pt-4">
-                    <Field>
-                      <FieldLabel htmlFor="firstName">{tField("firstName")}</FieldLabel>
-                      <Input
-                        id="firstName"
-                        autoComplete="given-name"
-                        aria-invalid={!!errors.firstName}
-                        {...form.register("firstName")}
-                      />
-                      <FieldError errors={[errors.firstName]} />
-                    </Field>
-                    <Field>
-                      <FieldLabel htmlFor="lastName">{tField("lastName")}</FieldLabel>
-                      <Input
-                        id="lastName"
-                        autoComplete="family-name"
-                        aria-invalid={!!errors.lastName}
-                        {...form.register("lastName")}
-                      />
-                      <FieldError errors={[errors.lastName]} />
-                    </Field>
-                    <Field>
-                      <FieldLabel htmlFor="username">{tField("username")}</FieldLabel>
-                      <Input
-                        id="username"
-                        type="text"
-                        autoComplete="username"
-                        aria-invalid={!!errors.username}
-                        {...form.register("username")}
-                      />
-                      <FieldDescription>{tField("usernameHint")}</FieldDescription>
-                      <FieldError errors={[errors.username]} />
-                    </Field>
-                    <Field>
-                      <FieldLabel htmlFor="email">{tField("email")}</FieldLabel>
-                      <Input
-                        id="email"
-                        type="email"
-                        autoComplete="email"
-                        placeholder={tField("emailPlaceholder")}
-                        aria-invalid={!!errors.email}
-                        {...form.register("email")}
-                      />
-                      <FieldError errors={[errors.email]} />
-                    </Field>
-                    <Field>
-                      <FieldLabel htmlFor="password">{tField("password")}</FieldLabel>
-                      <PasswordInput
-                        id="password"
-                        autoComplete="new-password"
-                        aria-invalid={!!errors.password}
-                        {...form.register("password")}
-                      />
-                      <FieldError errors={[errors.password]} />
-                    </Field>
-                    <Field>
-                      <FieldLabel htmlFor="confirmPassword">{tField("confirmPassword")}</FieldLabel>
-                      <PasswordInput
-                        id="confirmPassword"
-                        autoComplete="new-password"
-                        aria-invalid={!!errors.confirmPassword}
-                        {...form.register("confirmPassword")}
-                      />
-                      <FieldError errors={[errors.confirmPassword]} />
-                    </Field>
+                    <div className="grid grid-cols-2 gap-4">
+                      <Field>
+                        <FieldLabel htmlFor="firstName">{tField("firstName")}</FieldLabel>
+                        <Input
+                          id="firstName"
+                          autoComplete="given-name"
+                          aria-invalid={!!errors.firstName}
+                          {...form.register("firstName")}
+                        />
+                        <FieldError errors={[errors.firstName]} />
+                      </Field>
+                      <Field>
+                        <FieldLabel htmlFor="lastName">{tField("lastName")}</FieldLabel>
+                        <Input
+                          id="lastName"
+                          autoComplete="family-name"
+                          aria-invalid={!!errors.lastName}
+                          {...form.register("lastName")}
+                        />
+                        <FieldError errors={[errors.lastName]} />
+                      </Field>
+                      <Field>
+                        <FieldLabel htmlFor="username">{tField("username")}</FieldLabel>
+                        <Input
+                          id="username"
+                          type="text"
+                          autoComplete="username"
+                          aria-invalid={!!errors.username}
+                          {...form.register("username")}
+                        />
+                        <FieldDescription>{tField("usernameHint")}</FieldDescription>
+                        <FieldError errors={[errors.username]} />
+                      </Field>
+                      <Field>
+                        <FieldLabel htmlFor="email">{tField("email")}</FieldLabel>
+                        <Input
+                          id="email"
+                          type="email"
+                          autoComplete="email"
+                          placeholder={tField("emailPlaceholder")}
+                          aria-invalid={!!errors.email}
+                          {...form.register("email")}
+                        />
+                        <FieldError errors={[errors.email]} />
+                      </Field>
+                      <Field>
+                        <FieldLabel htmlFor="password">{tField("password")}</FieldLabel>
+                        <PasswordInput
+                          id="password"
+                          autoComplete="new-password"
+                          aria-invalid={!!errors.password}
+                          {...form.register("password")}
+                        />
+                        <FieldError errors={[errors.password]} />
+                      </Field>
+                      <Field>
+                        <FieldLabel htmlFor="confirmPassword">
+                          {tField("confirmPassword")}
+                        </FieldLabel>
+                        <PasswordInput
+                          id="confirmPassword"
+                          autoComplete="new-password"
+                          aria-invalid={!!errors.confirmPassword}
+                          {...form.register("confirmPassword")}
+                        />
+                        <FieldError errors={[errors.confirmPassword]} />
+                      </Field>
+                    </div>
                     <Field data-invalid={!!errors.root}>
                       <FieldError errors={[errors.root]} />
                       <Button type="button" onClick={() => handleTabChange("organization")}>
