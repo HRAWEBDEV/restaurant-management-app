@@ -23,11 +23,12 @@ export function PasswordInput({
       <InputGroupInput type={visible ? "text" : "password"} {...props} />
       <InputGroupAddon align="inline-end">
         <InputGroupButton
+          size="icon-sm"
           aria-label={visible ? t("hide") : t("show")}
           aria-pressed={visible}
           onClick={() => setVisible((value) => !value)}
         >
-          {visible ? <EyeOff /> : <Eye />}
+          {visible ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
         </InputGroupButton>
       </InputGroupAddon>
     </InputGroup>
