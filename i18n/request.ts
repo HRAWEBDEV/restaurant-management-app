@@ -20,6 +20,7 @@ export default getRequestConfig(async ({ locale }) => {
 
   const namespaces: Promise<Record<string, unknown>>[] = [
     import(`@/messages/${locale}/common.json`).then((m) => m.default),
+    import(`@/messages/${locale}/auth.json`).then((m) => m.default),
   ];
 
   const loaded = await Promise.all(namespaces);
