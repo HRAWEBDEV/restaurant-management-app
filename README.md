@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Restaurant Management App
 
-## Getting Started
+The v2 frontend for the restaurant management system. Next.js 16 (App Router, Turbopack,
+`cacheComponents`) + React 19 + Tailwind CSS v4.
 
-First, run the development server:
+The backend ("**engine**") is a separate repo (`../restaurant-management-engine`); its API
+is summarized in [`docs/engine-api-reference.md`](docs/engine-api-reference.md).
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.development   # set NEXT_PUBLIC_API_URL to your engine
+npm run dev                        # http://localhost:3000 → redirects to /fa
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script                 | Purpose                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------- |
+| `npm run typecheck`    | `tsc --noEmit` — the pre-merge gate (decision 03)                                 |
+| `npm run lint`         | ESLint (guard rules from decision 20)                                             |
+| `npm run test`         | Vitest one-shot (decision 19)                                                     |
+| `npm run test:watch`   | Vitest watch mode                                                                 |
+| `npm run format`       | Prettier across the repo                                                          |
+| `npm run api:generate` | Regenerate the typed axios client from the engine's OpenAPI doc (decisions 04/05) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Documentation
 
-## Learn More
+Start at [`docs/README.md`](docs/README.md) — the decision index. Key docs:
 
-To learn more about Next.js, take a look at the following resources:
+- [`docs/setup-checklist.md`](docs/setup-checklist.md) — every setup decision and its status
+- [`docs/decisions/`](docs/decisions/) — ADR-style decision records
+- [`docs/engine-api-reference.md`](docs/engine-api-reference.md) — the engine API summary
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Conventions in one line each
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Locales: `fa` (default, RTL) + `en`, `next-intl`, messages in `messages/<locale>/<namespace>.json`
+- Tenancy in the URL: `app/[locale]/[organizationId]/[workspaceId]/...`
+- Data: TanStack Query over a contract-generated axios client in `services/`
+- Money: integer minor units; dates ISO 8601; formatting only via `utils/format/`
+- Commits: Conventional Commits; releases via release-please
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Private project — all rights reserved.

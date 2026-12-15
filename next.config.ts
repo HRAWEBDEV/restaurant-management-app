@@ -1,7 +1,16 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin({
+  experimental: {
+    // Generates messages/en.d.json.ts for typed message arguments (decision 01).
+    createMessagesDeclaration: "./messages/en/common.json",
+  },
+});
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  /* Standalone output for the self-hosted VPS deploy (decision 23). */
+  output: "standalone",
   experimental: {
     agentFeedback: true,
   },
@@ -17,4 +26,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

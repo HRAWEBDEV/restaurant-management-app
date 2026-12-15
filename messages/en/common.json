@@ -1,0 +1,10 @@
+{
+  "Common": {
+    "appName": "Restaurant Manager",
+    "loading": "Loading…"
+  },
+  "Placeholder": {
+    "title": "Scaffold ready",
+    "description": "Feature pages will be added step by step."
+  }
+}
