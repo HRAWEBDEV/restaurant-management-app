@@ -3,7 +3,10 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocaleMetadata } from "@/i18n/locale-metadata";
+import { DirectionProvider } from "@/components/providers/direction-provider";
 import { QueryProvider } from "@/components/providers/query-provider";
+import { ThemeProvider } from "@/components/providers/theme-provider";
+import { TooltipProvider } from "@/components/providers/tooltip-provider";
 import "../globals.css";
 
 type Props = {
@@ -29,7 +32,13 @@ export default async function LocaleLayout({ children, params }: Props) {
     <html lang={locale} dir={metadata.direction} className="h-full antialiased">
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
-          <QueryProvider>{children}</QueryProvider>
+          <DirectionProvider direction={metadata.direction}>
+            <ThemeProvider>
+              <TooltipProvider>
+                <QueryProvider>{children}</QueryProvider>
+              </TooltipProvider>
+            </ThemeProvider>
+          </DirectionProvider>
         </NextIntlClientProvider>
       </body>
     </html>
