@@ -57,6 +57,7 @@ function organizationFields(t: Translator) {
   return {
     organizationName: createOrganizationNameField(t),
     workspaceName: optionalText(z.string().max(100, t("nameMaxLength", { max: 100 }))),
+    organizationDescription: optionalText(z.string()),
   };
 }
 

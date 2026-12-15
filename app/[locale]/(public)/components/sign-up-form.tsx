@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Link } from "@/i18n/navigation";
 import { asTranslator } from "@/utils/validation/auth";
@@ -62,6 +63,7 @@ export function SignUpForm({ className }: Props) {
       confirmPassword: "",
       organizationName: "",
       workspaceName: "",
+      organizationDescription: "",
     },
   });
 
@@ -205,6 +207,18 @@ export function SignUpForm({ className }: Props) {
                       />
                       <FieldDescription>{tField("workspaceHint")}</FieldDescription>
                       <FieldError errors={[errors.workspaceName]} />
+                    </Field>
+                    <Field>
+                      <FieldLabel htmlFor="organizationDescription">
+                        {tField("organizationDescription")}
+                      </FieldLabel>
+                      <Textarea
+                        id="organizationDescription"
+                        rows={3}
+                        aria-invalid={!!errors.organizationDescription}
+                        {...form.register("organizationDescription")}
+                      />
+                      <FieldError errors={[errors.organizationDescription]} />
                     </Field>
                     <Field data-invalid={!!errors.root}>
                       <FieldError errors={[errors.root]} />

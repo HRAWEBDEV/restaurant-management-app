@@ -34,7 +34,10 @@ export function useSignUpMutation(form: UseFormReturn<SignUpFormValues>) {
           email: values.email,
           password: values.password,
         },
-        organization: { name: values.organizationName },
+        organization: {
+          name: values.organizationName,
+          description: values.organizationDescription,
+        },
         workspace: values.workspaceName ? { name: values.workspaceName } : undefined,
       }),
     onSuccess: ({ data }) => {
