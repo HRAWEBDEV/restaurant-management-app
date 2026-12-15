@@ -127,14 +127,7 @@ export function SignInForm({ className, redirectTo }: Props) {
               </FieldDescription>
             </FieldGroup>
           </form>
-          <div className="relative hidden bg-muted md:block">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/placeholder.svg"
-              alt=""
-              className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
-            />
-          </div>
+          <div className="relative hidden bg-muted md:block"></div>
         </CardContent>
       </Card>
     </div>
