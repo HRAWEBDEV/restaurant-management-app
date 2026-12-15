@@ -29,7 +29,12 @@ export default async function LocaleLayout({ children, params }: Props) {
   const metadata = getLocaleMetadata(locale);
 
   return (
-    <html lang={locale} dir={metadata.direction} className="h-full antialiased">
+    <html
+      lang={locale}
+      dir={metadata.direction}
+      className="h-full antialiased"
+      suppressHydrationWarning
+    >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
           <DirectionProvider direction={metadata.direction}>
